@@ -53,10 +53,16 @@ console.log("Response Data:", data);
         return;
       }
 
-      localStorage.setItem(
-        "token",
-        data.token
-      );
+    if (!response.ok) {
+  setError(
+    data.message ||
+    "Login failed"
+  );
+  return;
+}
+
+window.location.href =
+  "/dashboard";
 
       window.location.href =
         "/dashboard";

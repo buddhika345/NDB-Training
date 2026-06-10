@@ -1,18 +1,41 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export function middleware(request: NextRequest) {
-  const token = request.cookies.get("token")?.value;
+export function middleware(
+  request: NextRequest
+) {
+  const token =
+    request.cookies.get(
+      "token"
+    )?.value;
+
+  const pathname =
+    request.nextUrl.pathname;
+
+  const protectedRoutes = [
+    "/dashboard",
+    "/accounts",
+    "/transactions",
+    "/profile",
+    "/chatbot",
+  ];
+
+  const isProtected =
+    protectedRoutes.some(
+      (route) =>
+        pathname.startsWith(
+          route
+        )
+    );
 
   if (
-    !token &&
-    (
-      request.nextUrl.pathname.startsWith("/dashboard") ||
-      request.nextUrl.pathname.startsWith("/chatbot")
-    )
+    isProtected &&
+    !token
   ) {
     return NextResponse.redirect(
-      new URL("/login", request.url)
+      new URL(
+        "/login",
+        request.url
+      )
     );
   }
 
@@ -22,6 +45,9 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     "/dashboard/:path*",
+    "/accounts/:path*",
+    "/transactions/:path*",
+    "/profile/:path*",
     "/chatbot/:path*",
   ],
 };

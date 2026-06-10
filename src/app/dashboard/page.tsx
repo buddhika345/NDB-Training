@@ -6,28 +6,23 @@ export default function Dashboard() {
   const [loading, setLoading] =
     useState(true);
 
-  useEffect(() => {
-    const token =
-      localStorage.getItem("token");
+useEffect(() => {
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  setLoading(false);
+}, []);
 
-    if (!token) {
-      window.location.href =
-        "/login";
-      return;
+async function logout() {
+
+  await fetch(
+    "/api/auth/logout",
+    {
+      method: "POST",
     }
+  );
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLoading(false);
-  }, []);
-
-  function logout() {
-    localStorage.removeItem(
-      "token"
-    );
-
-    window.location.href =
-      "/login";
-  }
+  window.location.href =
+    "/login";
+}
 
   if (loading) {
     return (
