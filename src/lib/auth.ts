@@ -4,6 +4,11 @@ const JWT_SECRET =
   process.env.JWT_SECRET ||
   "secure_bank_training_2026";
 
+export interface JwtPayload {
+  userId: string;
+  email: string;
+}
+
 export function generateToken(
   userId: string,
   email: string
@@ -22,12 +27,15 @@ export function generateToken(
 
 export function verifyToken(
   token: string
-) {
+): JwtPayload | null {
   try {
-    return jwt.verify(
-      token,
-      JWT_SECRET
-    );
+    const decoded =
+      jwt.verify(
+        token,
+        JWT_SECRET
+      ) as JwtPayload;
+
+    return decoded;
   } catch {
     return null;
   }

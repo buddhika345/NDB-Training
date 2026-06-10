@@ -42,6 +42,9 @@ export default function LoginPage() {
       const data =
         await response.json();
 
+        console.log("Response Status:", response.status);
+console.log("Response Data:", data);
+
       if (!response.ok) {
         setError(
           data.message ||
