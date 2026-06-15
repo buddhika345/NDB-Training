@@ -24,26 +24,34 @@ export default function LoginPage() {
     setError("");
 
     try {
-      const response = await fetch(
-        "/api/auth/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-          body: JSON.stringify({
-            email,
-            password,
-          }),
-        }
-      );
+      const response =
+        await fetch(
+          "/api/auth/login",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type":
+                "application/json",
+            },
+            body: JSON.stringify({
+              email,
+              password,
+            }),
+          }
+        );
 
       const data =
         await response.json();
 
-        console.log("Response Status:", response.status);
-console.log("Response Data:", data);
+      console.log(
+        "Response Status:",
+        response.status
+      );
+
+      console.log(
+        "Response Data:",
+        data
+      );
 
       if (!response.ok) {
         setError(
@@ -52,17 +60,6 @@ console.log("Response Data:", data);
         );
         return;
       }
-
-    if (!response.ok) {
-  setError(
-    data.message ||
-    "Login failed"
-  );
-  return;
-}
-
-window.location.href =
-  "/dashboard";
 
       window.location.href =
         "/dashboard";
@@ -76,70 +73,223 @@ window.location.href =
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-lg">
+    <div
+      className="
+      min-h-screen
+      bg-black
+      flex
+      items-center
+      justify-center
+      px-4
+    "
+    >
 
-        <h2 className="text-3xl font-bold text-center mb-6">
-          Secure Bank Login
-        </h2>
+      <div
+        className="
+        w-full
+        max-w-md
+        bg-zinc-900
+        border
+        border-zinc-800
+        rounded-3xl
+        p-8
+        shadow-2xl
+      "
+      >
+
+        {/* Logo */}
+
+        <div className="flex justify-center mb-6">
+
+          <div
+            className="
+            w-16
+            h-16
+            bg-red-600
+            rounded-2xl
+            flex
+            items-center
+            justify-center
+            text-2xl
+            font-bold
+            text-white
+          "
+          >
+            N
+          </div>
+
+        </div>
+
+        <h1
+          className="
+          text-3xl
+          font-bold
+          text-center
+          text-white
+        "
+        >
+          Welcome Back
+        </h1>
+
+        <p
+          className="
+          text-zinc-400
+          text-center
+          mt-2
+          mb-8
+        "
+        >
+          Sign in to your banking
+          account
+        </p>
 
         {error && (
-          <div className="bg-red-100 text-red-700 p-3 rounded mb-4">
+
+          <div
+            className="
+            bg-red-900/30
+            border
+            border-red-700
+            text-red-400
+            p-3
+            rounded-xl
+            mb-6
+          "
+          >
             {error}
           </div>
+
         )}
 
         <form
           onSubmit={handleLogin}
+          className="space-y-5"
         >
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) =>
-              setEmail(
-                e.target.value
-              )
-            }
-            className="w-full border p-3 rounded mb-4"
-            required
-          />
 
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) =>
-              setPassword(
-                e.target.value
-              )
-            }
-            className="w-full border p-3 rounded mb-4"
-            required
-          />
+          <div>
+
+            <label
+              className="
+              block
+              text-sm
+              text-zinc-400
+              mb-2
+            "
+            >
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              value={email}
+              onChange={(e) =>
+                setEmail(
+                  e.target.value
+                )
+              }
+              className="
+              w-full
+              bg-zinc-800
+              border
+              border-zinc-700
+              rounded-xl
+              px-4
+              py-3
+              text-white
+              focus:outline-none
+              focus:border-red-500
+              "
+              placeholder="Enter email"
+              required
+            />
+
+          </div>
+
+          <div>
+
+            <label
+              className="
+              block
+              text-sm
+              text-zinc-400
+              mb-2
+            "
+            >
+              Password
+            </label>
+
+            <input
+              type="password"
+              value={password}
+              onChange={(e) =>
+                setPassword(
+                  e.target.value
+                )
+              }
+              className="
+              w-full
+              bg-zinc-800
+              border
+              border-zinc-700
+              rounded-xl
+              px-4
+              py-3
+              text-white
+              focus:outline-none
+              focus:border-red-500
+              "
+              placeholder="Enter password"
+              required
+            />
+
+          </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white p-3 rounded"
+            className="
+            w-full
+            bg-red-600
+            hover:bg-red-700
+            py-3
+            rounded-xl
+            text-white
+            font-medium
+            transition
+            disabled:opacity-50
+          "
           >
             {loading
-              ? "Logging in..."
+              ? "Signing In..."
               : "Login"}
           </button>
+
         </form>
 
-        <p className="text-center mt-4">
+        <div
+          className="
+          text-center
+          mt-8
+          text-zinc-400
+        "
+        >
           Don&apos;t have an account?
+
           <a
             href="/register"
-            className="text-blue-600 ml-1"
+            className="
+            text-red-500
+            ml-2
+            hover:text-red-400
+          "
           >
             Register
           </a>
-        </p>
+
+        </div>
 
       </div>
+
     </div>
   );
 }

@@ -31,21 +31,22 @@ export default function RegisterPage() {
     setSuccess("");
 
     try {
-      const response = await fetch(
-        "/api/auth/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-          body: JSON.stringify({
-            name,
-            email,
-            password,
-          }),
-        }
-      );
+      const response =
+        await fetch(
+          "/api/auth/register",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type":
+                "application/json",
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              password,
+            }),
+          }
+        );
 
       const data =
         await response.json();
@@ -59,7 +60,7 @@ export default function RegisterPage() {
       }
 
       setSuccess(
-        "Registration successful!"
+        "Account created successfully!"
       );
 
       setName("");
@@ -81,70 +82,248 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-lg">
+    <div
+      className="
+      min-h-screen
+      bg-black
+      flex
+      items-center
+      justify-center
+      px-4
+    "
+    >
 
-        <h2 className="text-3xl font-bold text-center mb-6">
+      <div
+        className="
+        w-full
+        max-w-md
+        bg-zinc-900
+        border
+        border-zinc-800
+        rounded-3xl
+        p-8
+        shadow-2xl
+      "
+      >
+
+        {/* Logo */}
+
+        <div className="flex justify-center mb-6">
+
+          <div
+            className="
+            w-16
+            h-16
+            bg-red-600
+            rounded-2xl
+            flex
+            items-center
+            justify-center
+            text-2xl
+            font-bold
+            text-white
+          "
+          >
+            N
+          </div>
+
+        </div>
+
+        <h1
+          className="
+          text-3xl
+          font-bold
+          text-center
+          text-white
+        "
+        >
           Create Account
-        </h2>
+        </h1>
+
+        <p
+          className="
+          text-zinc-400
+          text-center
+          mt-2
+          mb-8
+        "
+        >
+          Open your secure banking
+          account today
+        </p>
 
         {error && (
-          <div className="bg-red-100 text-red-700 p-3 rounded mb-4">
+
+          <div
+            className="
+            bg-red-900/30
+            border
+            border-red-700
+            text-red-400
+            p-3
+            rounded-xl
+            mb-6
+          "
+          >
             {error}
           </div>
+
         )}
 
         {success && (
-          <div className="bg-green-100 text-green-700 p-3 rounded mb-4">
+
+          <div
+            className="
+            bg-green-900/30
+            border
+            border-green-700
+            text-green-400
+            p-3
+            rounded-xl
+            mb-6
+          "
+          >
             {success}
           </div>
+
         )}
 
-        <form onSubmit={handleRegister}>
+        <form
+          onSubmit={handleRegister}
+          className="space-y-5"
+        >
 
-          <input
-            type="text"
-            placeholder="Full Name"
-            value={name}
-            onChange={(e) =>
-              setName(
-                e.target.value
-              )
-            }
-            className="w-full border p-3 rounded mb-4"
-            required
-          />
+          <div>
 
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) =>
-              setEmail(
-                e.target.value
-              )
-            }
-            className="w-full border p-3 rounded mb-4"
-            required
-          />
+            <label
+              className="
+              block
+              text-sm
+              text-zinc-400
+              mb-2
+            "
+            >
+              Full Name
+            </label>
 
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) =>
-              setPassword(
-                e.target.value
-              )
-            }
-            className="w-full border p-3 rounded mb-4"
-            required
-          />
+            <input
+              type="text"
+              value={name}
+              onChange={(e) =>
+                setName(
+                  e.target.value
+                )
+              }
+              className="
+              w-full
+              bg-zinc-800
+              border
+              border-zinc-700
+              rounded-xl
+              px-4
+              py-3
+              text-white
+              focus:outline-none
+              focus:border-red-500
+              "
+              placeholder="Enter full name"
+              required
+            />
+
+          </div>
+
+          <div>
+
+            <label
+              className="
+              block
+              text-sm
+              text-zinc-400
+              mb-2
+            "
+            >
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              value={email}
+              onChange={(e) =>
+                setEmail(
+                  e.target.value
+                )
+              }
+              className="
+              w-full
+              bg-zinc-800
+              border
+              border-zinc-700
+              rounded-xl
+              px-4
+              py-3
+              text-white
+              focus:outline-none
+              focus:border-red-500
+              "
+              placeholder="Enter email"
+              required
+            />
+
+          </div>
+
+          <div>
+
+            <label
+              className="
+              block
+              text-sm
+              text-zinc-400
+              mb-2
+            "
+            >
+              Password
+            </label>
+
+            <input
+              type="password"
+              value={password}
+              onChange={(e) =>
+                setPassword(
+                  e.target.value
+                )
+              }
+              className="
+              w-full
+              bg-zinc-800
+              border
+              border-zinc-700
+              rounded-xl
+              px-4
+              py-3
+              text-white
+              focus:outline-none
+              focus:border-red-500
+              "
+              placeholder="Create password"
+              required
+            />
+
+          </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-green-600 hover:bg-green-700 text-white p-3 rounded"
+            className="
+            w-full
+            bg-red-600
+            hover:bg-red-700
+            py-3
+            rounded-xl
+            text-white
+            font-medium
+            transition
+            disabled:opacity-50
+          "
           >
             {loading
               ? "Creating Account..."
@@ -153,17 +332,30 @@ export default function RegisterPage() {
 
         </form>
 
-        <p className="text-center mt-4">
+        <div
+          className="
+          text-center
+          mt-8
+          text-zinc-400
+        "
+        >
           Already have an account?
+
           <a
             href="/login"
-            className="text-blue-600 ml-1"
+            className="
+            text-red-500
+            ml-2
+            hover:text-red-400
+          "
           >
             Login
           </a>
-        </p>
+
+        </div>
 
       </div>
+
     </div>
   );
 }

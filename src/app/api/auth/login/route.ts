@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import pool from "@/lib/db";
 import { generateToken } from "@/lib/auth";
 import { cookies } from "next/headers";
-
+console.log("LOGIN ROUTE LOADED");
 export async function POST(
   request: Request
 ) {

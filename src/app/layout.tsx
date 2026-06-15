@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Secure Bank Training",
-  description: "Bank Security Training Platform",
+  title: "NDB Secure Banking",
+  description: "Cybersecurity Training Platform",
 };
 
 export default function RootLayout({
@@ -12,7 +12,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body className="bg-black text-white min-h-screen">
         {children}
       </body>
     </html>

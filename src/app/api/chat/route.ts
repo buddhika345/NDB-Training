@@ -1,81 +1,50 @@
+import { cookies } from "next/headers";
 import { verifyToken } from "@/lib/auth";
 import { askAgent } from "@/lib/ai";
 
-export async function POST(
-  request: Request
-) {
+export async function POST(request: Request) {
   try {
-    const authHeader =
-      request.headers.get(
-        "authorization"
-      );
+    const cookieStore = await cookies();
+    const token = cookieStore.get("token")?.value;
 
-    if (
-      !authHeader ||
-      !authHeader.startsWith(
-        "Bearer "
-      )
-    ) {
+    if (!token) {
       return Response.json(
-        {
-          message:
-            "Unauthorized",
-        },
-        {
-          status: 401,
-        }
+        { message: "Unauthorized" },
+        { status: 401 }
       );
     }
 
-    const token =
-      authHeader.replace(
-        "Bearer ",
-        ""
-      );
-
-    const user =
-      verifyToken(token);
+    const user = verifyToken(token);
 
     if (!user) {
       return Response.json(
-        {
-          message:
-            "Invalid token",
-        },
-        {
-          status: 401,
-        }
+        { message: "Invalid or expired token" },
+        { status: 401 }
       );
     }
 
-    const body =
-      await request.json();
+    const body = await request.json();
+    const { message } = body;
 
-    const {
-      message,
-    } = body;
-
-    const result =
-      await askAgent(
-        message
+    if (!message || typeof message !== "string" || !message.trim()) {
+      return Response.json(
+        { message: "Message is required" },
+        { status: 400 }
       );
+    }
+
+    const result = await askAgent(message);
 
     return Response.json({
       success: true,
-      response:
-        result.answer,
+      response: result.answer,
     });
-  } catch (error) {
-    console.error(error);
 
+  } catch (error) {
+    console.error("Chat API error:", error);
     return Response.json(
-      {
-        message:
-          "Server Error",
-      },
-      {
-        status: 500,
-      }
+      { message: "Server Error" },
+      { status: 500 }
     );
   }
 }
